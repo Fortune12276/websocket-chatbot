@@ -1,0 +1,40 @@
+# Experiment 4: latency, throughput and receive window (capture point: server interface s0)
+
+## baseline
+rtt:  {"name":"Rtt-baseline","local":"10.20.1.2:41802","mode":"rtt","sent":200,"received":200,"inOrder":true,"missing":[],"rttMs":{"min":0.26,"avg":0.46,"p50":0.4,"p95":0.68,"max":2.52}}
+bulk: {"name":"Bulk-baseline","local":"10.20.1.2:41812","mode":"bulk","sent":2000,"messageBytes":400,"received":2000,"inOrder":true,"missing":[],"seconds":0.12,"messagesPerSecond":16734,"payloadKBps":6537}
+client advertised window (bytes, scaled): min=12288 median=987136 max=2216960
+
+## ratelimit
+rtt:  {"name":"Rtt-ratelimit","local":"10.20.1.2:41816","mode":"rtt","sent":200,"received":200,"inOrder":true,"missing":[],"rttMs":{"min":0.25,"avg":0.4,"p50":0.38,"p95":0.54,"max":0.87}}
+bulk: {"name":"Bulk-ratelimit","local":"10.20.1.2:57416","mode":"bulk","sent":2000,"messageBytes":400,"received":2000,"inOrder":true,"missing":[],"seconds":9.992,"messagesPerSecond":200,"payloadKBps":78}
+client advertised window (bytes, scaled): min=51200 median=463872 max=908288
+
+## zero-window run (client with SO_RCVBUF 4096 that never reads; flooder sends 4000 x 450-byte messages, one every 2 ms)
+zero_window=5 zero_window_probes=0 window_full=2 window_updates=0
+
+## Window advertised by the stalled client over time (every 10th of its ACKs, then the last 5)
+0.000000000	2920	Connection establish request (SYN): server port 5000
+1.470002000	0	TCP Zero Window segment
+...
+1.470002000	0	TCP Zero Window segment
+1.682079000	0	TCP Zero Window segment
+2.993998000	0	TCP Zero Window segment
+4.690008000	0	TCP Zero Window segment
+8.177967000	0	TCP Zero Window segment
+
+## First zero-window packets
+frame.number	frame.time_relative	ip.src	tcp.srcport	ip.dst	tcp.dstport	tcp.flags.str	tcp.seq	tcp.ack	tcp.len	tcp.window_size	_ws.expert.message
+26	1.257991000	10.20.2.2	5000	10.20.1.2	53866	·······AP···	3515	37	1196	65536	TCP window specified by the receiver is now completely full
+28	1.469965000	10.20.2.2	5000	10.20.1.2	53866	·······AP···	4711	37	1196	65536	TCP window specified by the receiver is now completely full
+29	1.470002000	10.20.1.2	53866	10.20.2.2	5000	·······A····	37	5907	0	0	TCP Zero Window segment
+31	1.682079000	10.20.1.2	53866	10.20.2.2	5000	·······A····	37	5907	0	0	TCP Zero Window segment
+34	2.993998000	10.20.1.2	53866	10.20.2.2	5000	·······A····	37	5907	0	0	TCP Zero Window segment
+36	4.690008000	10.20.1.2	53866	10.20.2.2	5000	·······A····	37	5907	0	0	TCP Zero Window segment
+38	8.177967000	10.20.1.2	53866	10.20.2.2	5000	·······A····	37	5907	0	0	TCP Zero Window segment
+
+## Server log
+[chat] 2026-11-28T23:55:08.335Z join  Flooder [tcp 127.0.0.1:34360]
+[chat] 2026-11-28T23:55:12.605Z slow  Stalled [tcp 10.20.1.2:53866]: 1048892 bytes waiting, disconnecting
+[chat] 2026-11-28T23:55:12.607Z leave Stalled [tcp 10.20.1.2:53866]
+[chat] 2026-11-28T23:55:19.143Z leave Flooder [tcp 127.0.0.1:34360]

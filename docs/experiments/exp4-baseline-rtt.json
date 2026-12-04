@@ -1,0 +1,1 @@
+{"name":"Rtt-baseline","local":"10.20.1.2:41802","mode":"rtt","sent":200,"received":200,"inOrder":true,"missing":[],"rttMs":{"min":0.26,"avg":0.46,"p50":0.4,"p95":0.68,"max":2.52}}

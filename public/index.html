@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ada Chat · WebSocket chatbot</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="join-screen" class="join">
+    <form id="join-form" class="join-card" autocomplete="off">
+      <div class="join-logo" aria-hidden="true">A</div>
+      <h1>Ada Chat</h1>
+      <p class="join-lead">A real-time chat room with a built-in bot, running over WebSockets.</p>
+      <label for="name-input">Pick a display name</label>
+      <input id="name-input" name="name" maxlength="20" required placeholder="e.g. Favour" autofocus>
+      <p id="join-error" class="join-error" role="alert"></p>
+      <button id="join-button" type="submit">Join the chat</button>
+      <p class="join-hint">Open this page in a second tab or on your phone to chat as another user.</p>
+    </form>
+  </main>
+
+  <div id="chat-screen" class="chat" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">A</span> Ada Chat</div>
+      <div id="status" class="status status--connecting" role="status">Connecting…</div>
+      <button id="users-toggle" class="users-toggle" type="button" aria-controls="sidebar" aria-expanded="false">
+        Online <span id="user-count">0</span>
+      </button>
+    </header>
+
+    <div class="layout">
+      <section class="conversation" aria-label="Messages">
+        <ol id="messages" class="messages" aria-live="polite"></ol>
+        <div id="typing" class="typing" aria-live="polite"></div>
+        <div class="suggestions" aria-label="Try these">
+          <button type="button" data-fill="@ada what is a WebSocket?">@ada what is a WebSocket?</button>
+          <button type="button" data-fill="@ada TCP vs UDP">@ada TCP vs UDP</button>
+          <button type="button" data-fill="/calc 12 * (3 + 4)">/calc 12 * (3 + 4)</button>
+          <button type="button" data-fill="/joke">/joke</button>
+          <button type="button" data-fill="/help">/help</button>
+        </div>
+        <form id="composer" class="composer" autocomplete="off">
+          <input id="message-input" maxlength="500" placeholder="Message everyone, @ada to ask the bot, / for commands" aria-label="Message">
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside id="sidebar" class="sidebar">
+        <h2>Online now</h2>
+        <ul id="user-list" class="user-list"></ul>
+
+        <h2>Connection</h2>
+        <dl class="conn">
+          <dt>Endpoint</dt><dd id="conn-endpoint">–</dd>
+          <dt>Connected since</dt><dd id="conn-since">–</dd>
+          <dt>Frames received</dt><dd id="frames-in">0</dd>
+          <dt>Frames sent</dt><dd id="frames-out">0</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>

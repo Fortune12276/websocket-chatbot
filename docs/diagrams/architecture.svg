@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Inter, 'Segoe UI', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334e68"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+    <marker id="arrow-ind" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4338ca"/></marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#829ab1"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+
+  <!-- ===== Clients ===== -->
+  <text x="40" y="58" font-size="20" font-weight="700" fill="#102a43">Clients</text>
+  <text x="40" y="82" font-size="14" fill="#627d98">on the public internet</text>
+
+  <g>
+    <rect x="40" y="105" width="290" height="125" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+    <text x="60" y="136" font-size="17" font-weight="700" fill="#102a43">User A · laptop browser</text>
+    <text x="60" y="162" font-size="14" fill="#334e68">http://&lt;public-ip&gt;</text>
+    <text x="60" y="186" font-size="14" fill="#334e68">WebSocket ws://&lt;public-ip&gt;/ws</text>
+    <text x="60" y="210" font-size="13" fill="#627d98">local port: ephemeral (e.g. 52314)</text>
+  </g>
+  <g>
+    <rect x="40" y="255" width="290" height="125" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+    <text x="60" y="286" font-size="17" font-weight="700" fill="#102a43">User B · phone browser</text>
+    <text x="60" y="312" font-size="14" fill="#334e68">same page, its own WebSocket</text>
+    <text x="60" y="336" font-size="14" fill="#334e68">one TCP connection</text>
+    <text x="60" y="360" font-size="13" fill="#627d98">local port: ephemeral (e.g. 61007)</text>
+  </g>
+  <g>
+    <rect x="40" y="405" width="290" height="125" rx="14" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+    <text x="60" y="436" font-size="17" font-weight="700" fill="#102a43">User C · terminal client</text>
+    <text x="60" y="462" font-size="14" fill="#334e68">node tcp-client.js &lt;ip&gt; 5000</text>
+    <text x="60" y="486" font-size="14" fill="#334e68">raw TCP, newline-delimited JSON</text>
+    <text x="60" y="510" font-size="13" fill="#627d98">local port: ephemeral (e.g. 49820)</text>
+  </g>
+
+  <!-- Internet -->
+  <ellipse cx="455" cy="330" rx="78" ry="46" fill="#f0f4f8" stroke="#829ab1" stroke-width="2"/>
+  <text x="455" y="326" font-size="16" font-weight="700" fill="#334e68" text-anchor="middle">Internet</text>
+  <text x="455" y="346" font-size="12" fill="#627d98" text-anchor="middle">IP routing</text>
+
+  <path d="M330,168 C352,168 360,300 378,316" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <path d="M330,318 L376,325" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <path d="M330,468 C356,468 372,380 400,364" fill="none" stroke="#4338ca" stroke-width="2.5" marker-end="url(#arrow-ind)"/>
+
+  <!-- port 80 label above the internet -->
+  <rect x="372" y="150" width="196" height="96" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="385" y="174" font-size="13" font-weight="700" fill="#0f766e">TCP, destination port 80</text>
+  <text x="385" y="195" font-size="12.5" fill="#334e68">1. HTTP GET / (the page)</text>
+  <text x="385" y="215" font-size="12.5" fill="#334e68">2. GET /ws + Upgrade → 101</text>
+  <text x="385" y="235" font-size="12.5" fill="#334e68">3. WebSocket frames</text>
+
+  <!-- ===== AWS cloud ===== -->
+  <rect x="580" y="30" width="990" height="770" rx="18" fill="#fffaf2" stroke="#ff9900" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <rect x="600" y="16" width="250" height="30" rx="6" fill="#ff9900"/>
+  <text x="725" y="37" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">AWS Cloud (one region)</text>
+
+  <rect x="615" y="75" width="925" height="705" rx="14" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="635" y="103" font-size="15" font-weight="700" fill="#b91c1c">Security group (stateful firewall)</text>
+  <text x="635" y="125" font-size="13" fill="#7f1d1d">Inbound: TCP 80 and TCP 5000 from 0.0.0.0/0 · TCP 22 (SSH) from my IP only · port 3000 NOT open · all other ports closed</text>
+
+  <rect x="645" y="145" width="870" height="610" rx="14" fill="#ffffff" stroke="#ff9900" stroke-width="2"/>
+  <text x="665" y="175" font-size="17" font-weight="700" fill="#102a43">EC2 instance</text>
+  <text x="665" y="197" font-size="13" fill="#627d98">Ubuntu 24.04 LTS · t3.micro (free-tier eligible) · public IPv4 address · 8 GB gp3 disk</text>
+
+  <!-- Nginx -->
+  <g>
+    <rect x="675" y="240" width="220" height="200" rx="12" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>
+    <rect x="675" y="240" width="220" height="34" rx="12" fill="#15803d"/><rect x="675" y="260" width="220" height="14" fill="#15803d"/>
+    <text x="785" y="263" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Nginx · port 80</text>
+    <text x="692" y="300" font-size="14" fill="#14532d">Reverse proxy</text>
+    <text x="692" y="324" font-size="13" fill="#166534">/    → page, CSS, JS, /health</text>
+    <text x="692" y="346" font-size="13" fill="#166534">/ws → passes Upgrade and</text>
+    <text x="692" y="366" font-size="13" fill="#166534">      Connection headers</text>
+    <text x="692" y="390" font-size="13" fill="#166534">idle timeout raised to 1 h</text>
+    <text x="692" y="420" font-size="13" font-weight="700" fill="#14532d">forwards to 127.0.0.1:3000</text>
+  </g>
+
+  <!-- raw TCP label in the empty area -->
+  <rect x="665" y="560" width="290" height="80" rx="8" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="679" y="584" font-size="13" font-weight="700" fill="#4338ca">TCP, destination port 5000</text>
+  <text x="679" y="605" font-size="12.5" fill="#334e68">no proxy: straight to the Node process</text>
+  <text x="679" y="625" font-size="12.5" fill="#334e68">one JSON object per line ("\n")</text>
+
+  <!-- Node app -->
+  <rect x="975" y="215" width="515" height="515" rx="12" fill="#f8fafc" stroke="#334e68" stroke-width="2"/>
+  <text x="995" y="245" font-size="17" font-weight="700" fill="#102a43">Node.js app (server.js, kept alive by pm2)</text>
+  <text x="995" y="267" font-size="13" fill="#627d98">one process, two listening sockets, one shared chat room</text>
+
+  <g>
+    <rect x="995" y="285" width="475" height="110" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="1010" y="311" font-size="15" font-weight="700" fill="#0f766e">HTTP + WebSocket server · 127.0.0.1:3000</text>
+    <text x="1010" y="335" font-size="13" fill="#334e68">Express: GET / → public/ files, GET /health → JSON status</text>
+    <text x="1010" y="357" font-size="13" fill="#334e68">ws WebSocketServer on /ws · JSON text frames · max 4 KB</text>
+    <text x="1010" y="379" font-size="13" fill="#334e68">bound to loopback: only Nginx on this machine can reach it</text>
+  </g>
+  <g>
+    <rect x="995" y="410" width="475" height="110" rx="10" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+    <text x="1010" y="436" font-size="15" font-weight="700" fill="#4338ca">Raw TCP server · 0.0.0.0:5000</text>
+    <text x="1010" y="460" font-size="13" fill="#334e68">net.Server + TcpConnection adapter (tcp-server.js)</text>
+    <text x="1010" y="482" font-size="13" fill="#334e68">LineDecoder rebuilds messages split across or combined in reads</text>
+    <text x="1010" y="504" font-size="13" fill="#334e68">app-level ping/pong · max line 4 KB</text>
+  </g>
+  <g>
+    <rect x="995" y="535" width="475" height="80" rx="10" fill="#ffffff" stroke="#9fb3c8" stroke-width="1.5"/>
+    <text x="1010" y="561" font-size="15" font-weight="700" fill="#102a43">ChatRoom (src/chat.js)</text>
+    <text x="1010" y="584" font-size="13" fill="#334e68">validates frames · broadcast / unicast · rate limit · heartbeat 30 s</text>
+    <text x="1010" y="604" font-size="13" fill="#334e68">logs connect, join, reject, leave, timeout → pm2 log files</text>
+  </g>
+  <g>
+    <rect x="995" y="630" width="225" height="85" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="1010" y="655" font-size="15" font-weight="700" fill="#581c87">Ada bot (src/bot.js)</text>
+    <text x="1010" y="677" font-size="13" fill="#6b21a8">rule-based, no external API</text>
+    <text x="1010" y="698" font-size="13" fill="#6b21a8">public and private replies</text>
+  </g>
+  <g>
+    <rect x="1245" y="630" width="225" height="85" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="1260" y="655" font-size="15" font-weight="700" fill="#78350f">In-memory store</text>
+    <text x="1260" y="677" font-size="13" fill="#92400e">users + last 50 messages</text>
+    <text x="1260" y="698" font-size="13" fill="#92400e">no database used</text>
+  </g>
+  <path d="M1110,520 L1110,533" stroke="#829ab1" stroke-width="2" marker-end="url(#arrow-grey)"/>
+  <path d="M1357,520 L1357,533" stroke="#829ab1" stroke-width="2" marker-end="url(#arrow-grey)"/>
+  <path d="M1107,615 L1107,628" stroke="#829ab1" stroke-width="2" marker-end="url(#arrow-grey)"/>
+  <path d="M1357,615 L1357,628" stroke="#829ab1" stroke-width="2" marker-end="url(#arrow-grey)"/>
+
+  <!-- internet -> nginx (port 80) -->
+  <path d="M533,330 L672,335" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arrow-teal)" marker-start="url(#arrow-teal)"/>
+  <!-- nginx -> HTTP/WS -->
+  <path d="M897,340 L993,340" fill="none" stroke="#334e68" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="945" y="324" font-size="11.5" fill="#334e68" text-anchor="middle">loopback</text>
+  <!-- internet -> raw TCP (port 5000), passing under Nginx -->
+  <path d="M500,368 C540,410 560,465 600,465 L993,465" fill="none" stroke="#4338ca" stroke-width="3" marker-end="url(#arrow-ind)" marker-start="url(#arrow-ind)"/>
+  <path d="M800,560 L800,469" stroke="#4338ca" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+
+  <!-- ===== Bottom: deployment path ===== -->
+  <g>
+    <rect x="40" y="855" width="290" height="120" rx="14" fill="#f8fafc" stroke="#627d98" stroke-width="2"/>
+    <text x="60" y="887" font-size="17" font-weight="700" fill="#102a43">Developer laptop</text>
+    <text x="60" y="913" font-size="14" fill="#334e68">ssh -i key.pem ubuntu@&lt;ip&gt;</text>
+    <text x="60" y="937" font-size="14" fill="#334e68">runs deploy/ec2-setup.sh</text>
+    <text x="60" y="959" font-size="13" fill="#627d98">TCP port 22, from my IP only</text>
+  </g>
+  <g>
+    <rect x="420" y="855" width="290" height="120" rx="14" fill="#f8fafc" stroke="#627d98" stroke-width="2"/>
+    <text x="440" y="887" font-size="17" font-weight="700" fill="#102a43">GitHub repository</text>
+    <text x="440" y="913" font-size="14" fill="#334e68">source code + README</text>
+    <text x="440" y="937" font-size="14" fill="#334e68">git clone / git pull on EC2</text>
+    <text x="440" y="959" font-size="13" fill="#627d98">CI runs npm test on every push</text>
+  </g>
+  <path d="M330,915 L360,915 L360,830 L900,830 L900,757" fill="none" stroke="#829ab1" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-grey)"/>
+  <text x="372" y="822" font-size="13" fill="#627d98">SSH (port 22)</text>
+  <path d="M710,915 L960,915 L960,757" fill="none" stroke="#829ab1" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-grey)"/>
+  <text x="972" y="905" font-size="13" fill="#627d98">HTTPS git clone (outbound 443)</text>
+
+  <g font-size="13" fill="#334e68">
+    <line x1="1180" y1="845" x2="1220" y2="845" stroke="#0f766e" stroke-width="3"/>
+    <text x="1230" y="850">browser traffic: HTTP + WebSocket on TCP 80</text>
+    <line x1="1180" y1="872" x2="1220" y2="872" stroke="#4338ca" stroke-width="3"/>
+    <text x="1230" y="877">terminal traffic: raw TCP on port 5000</text>
+    <line x1="1180" y1="899" x2="1220" y2="899" stroke="#334e68" stroke-width="2.5"/>
+    <text x="1230" y="904">internal proxy traffic (loopback)</text>
+    <line x1="1180" y1="926" x2="1220" y2="926" stroke="#829ab1" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="1230" y="931">deployment / admin only</text>
+    <rect x="1180" y="944" width="40" height="22" rx="4" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="1230" y="960">firewall boundary</text>
+  </g>
+</svg>

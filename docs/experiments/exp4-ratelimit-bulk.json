@@ -1,0 +1,1 @@
+{"name":"Bulk-ratelimit","local":"10.20.1.2:57416","mode":"bulk","sent":2000,"messageBytes":400,"received":2000,"inOrder":true,"missing":[],"seconds":9.992,"messagesPerSecond":200,"payloadKBps":78}

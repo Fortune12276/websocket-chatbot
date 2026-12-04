@@ -1,0 +1,33 @@
+# Experiment 2: 100 chat messages with 10% random packet loss in each direction (iptables statistic in the router)
+
+## Application result
+baseline: {"name":"Baseline","local":"10.20.1.2:42360","mode":"rtt","sent":100,"received":100,"inOrder":true,"missing":[],"rttMs":{"min":0.4,"avg":0.6,"p50":0.58,"p95":0.82,"max":2.17}}
+10% loss: {"name":"Lossy","local":"10.20.1.2:57052","mode":"rtt","sent":100,"received":100,"inOrder":true,"missing":[],"rttMs":{"min":0.41,"avg":58.95,"p50":0.66,"p95":490.66,"max":691.27}}
+
+## TCP analysis of the client-side capture (c0)
+exp2-baseline: packets=318 retransmissions=0 fast_retransmissions=0 duplicate_acks=0 out_of_order=0 sack_blocks=0
+exp2-loss-client: packets=347 retransmissions=12 fast_retransmissions=0 duplicate_acks=17 out_of_order=10 sack_blocks=23
+exp2-loss-server: lost_segment_markers=8 retransmissions_seen_at_server=13
+
+## First retransmissions in the client-side capture
+frame.number	frame.time_relative	ip.src	tcp.srcport	ip.dst	tcp.dstport	tcp.flags.str	tcp.seq	tcp.ack	tcp.len	tcp.window_size	_ws.expert.message
+2	1.006582000	10.20.1.2	57052	10.20.2.2	5000	··········S·	0	0	0	64240	Connection establish request (SYN): server port 5000,This frame is a (suspected) retransmission
+18	1.009188000	10.20.1.2	57052	10.20.2.2	5000	·······A····	32	1	0	78848	Duplicate ACK (#1)
+19	1.009200000	10.20.2.2	5000	10.20.1.2	57052	·······A····	1	32	1448	65536	This frame is a (suspected) out-of-order segment
+27	1.010699000	10.20.2.2	5000	10.20.1.2	57052	·······AP···	9373	90	80	65536	This frame is a (suspected) out-of-order segment
+70	1.722848000	10.20.2.2	5000	10.20.1.2	57052	·······A····	12064	790	0	65536	Duplicate ACK (#1)
+71	1.722862000	10.20.1.2	57052	10.20.2.2	5000	·······AP···	790	12064	59	82944	This frame is a (suspected) retransmission
+83	1.874584000	10.20.1.2	57052	10.20.2.2	5000	·······A····	1085	12592	0	82944	Duplicate ACK (#1)
+84	1.874640000	10.20.2.2	5000	10.20.1.2	57052	·······AP···	12592	1085	176	65536	This frame is a (suspected) out-of-order segment
+98	2.125959000	10.20.1.2	57052	10.20.2.2	5000	·······A····	1380	13472	0	82944	Duplicate ACK (#1)
+99	2.125985000	10.20.2.2	5000	10.20.1.2	57052	·······AP···	13472	1380	176	65536	This frame is a (suspected) out-of-order segment
+103	2.254594000	10.20.1.2	57052	10.20.2.2	5000	·······AP···	1439	13824	59	82944	This frame is a (suspected) retransmission
+104	2.254723000	10.20.2.2	5000	10.20.1.2	57052	·······A····	13824	1380	0	65536	Duplicate ACK (#1)
+105	2.254733000	10.20.1.2	57052	10.20.2.2	5000	·······AP···	1380	13824	59	82944	This frame is a (suspected) retransmission
+111	2.277935000	10.20.1.2	57052	10.20.2.2	5000	·······A····	1557	14000	0	82944	Duplicate ACK (#1)
+112	2.277948000	10.20.2.2	5000	10.20.1.2	57052	·······AP···	14000	1557	176	65536	This frame is a (suspected) out-of-order segment
+122	2.478406000	10.20.2.2	5000	10.20.1.2	57052	·······A····	14704	1675	0	65536	Duplicate ACK (#1)
+123	2.478423000	10.20.1.2	57052	10.20.2.2	5000	·······AP···	1675	14704	59	82944	This frame is a (suspected) retransmission
+124	2.686570000	10.20.1.2	57052	10.20.2.2	5000	·······AP···	1675	14704	59	82944	This frame is a (suspected) retransmission
+125	3.118598000	10.20.1.2	57052	10.20.2.2	5000	·······AP···	1675	14704	59	82944	This frame is a (suspected) retransmission
+151	3.119894000	10.20.1.2	57052	10.20.2.2	5000	·······A····	2501	16640	0	82944	Duplicate ACK (#1)

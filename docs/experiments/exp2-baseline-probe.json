@@ -1,0 +1,1 @@
+{"name":"Baseline","local":"10.20.1.2:42360","mode":"rtt","sent":100,"received":100,"inOrder":true,"missing":[],"rttMs":{"min":0.4,"avg":0.6,"p50":0.58,"p95":0.82,"max":2.17}}

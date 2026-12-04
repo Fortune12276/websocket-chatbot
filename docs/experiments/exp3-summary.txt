@@ -1,0 +1,43 @@
+# Experiment 3: normal disconnect vs abrupt termination (capture point: server interface s0)
+
+## exp3a-normal: every FIN or RST packet, plus the last packet
+frame.number	frame.time_relative	ip.src	tcp.srcport	ip.dst	tcp.dstport	tcp.flags.str	tcp.seq	tcp.ack	tcp.len	tcp.window_size	_ws.expert.message
+30	0.504940000	10.20.1.2	53328	10.20.2.2	5000	·······A···F	37	9660	0	80896	Connection finish (FIN),This frame initiates the connection closing
+31	0.505319000	10.20.2.2	5000	10.20.1.2	53328	·······A···F	9660	38	0	65536	Connection finish (FIN),This frame undergoes the connection closing
+32	0.505380000	10.20.1.2	53328	10.20.2.2	5000	·······A····	38	9661	0	80896	
+
+## exp3b-killed: every FIN or RST packet, plus the last packet
+frame.number	frame.time_relative	ip.src	tcp.srcport	ip.dst	tcp.dstport	tcp.flags.str	tcp.seq	tcp.ack	tcp.len	tcp.window_size	_ws.expert.message
+30	0.506833000	10.20.1.2	53340	10.20.2.2	5000	·······A···F	40	9675	0	78848	Connection finish (FIN),This frame initiates the connection closing
+31	0.507283000	10.20.2.2	5000	10.20.1.2	53340	·······A···F	9675	41	0	65536	Connection finish (FIN),This frame undergoes the connection closing
+32	0.507370000	10.20.1.2	53340	10.20.2.2	5000	·······A····	41	9676	0	78848	
+
+## exp3c-killed-unread: every FIN or RST packet, plus the last packet
+frame.number	frame.time_relative	ip.src	tcp.srcport	ip.dst	tcp.dstport	tcp.flags.str	tcp.seq	tcp.ack	tcp.len	tcp.window_size	_ws.expert.message
+621	1.105805000	10.20.1.2	53362	10.20.2.2	5000	·······A···F	95833	129148	0	371712	Connection finish (FIN),This frame initiates the connection closing
+622	1.106244000	10.20.2.2	5000	10.20.1.2	53362	·······A···F	129148	95834	0	108544	Connection finish (FIN),This frame undergoes the connection closing
+629	2.501751000	10.20.1.2	53348	10.20.2.2	5000	·······A·R··	42	113099	0	78848	Connection reset (RST)
+629	2.501751000	10.20.1.2	53348	10.20.2.2	5000	·······A·R··	42	113099	0	78848	Connection reset (RST)
+
+## exp3d-network-cut: everything after the last successful exchange (cut happens ~1 s into the capture)
+frame.number	frame.time_relative	ip.src	tcp.srcport	ip.dst	tcp.dstport	tcp.flags.str	tcp.seq	tcp.ack	tcp.len	tcp.window_size	_ws.expert.message
+18	3.345188000	10.20.2.2	5000	10.20.1.2	56102	·······AP···	850	35	16	65536	
+19	3.552740000	10.20.2.2	5000	10.20.1.2	56102	·······AP···	850	35	16	65536	This frame is a (suspected) retransmission
+20	3.760775000	10.20.2.2	5000	10.20.1.2	56102	·······AP···	850	35	16	65536	This frame is a (suspected) retransmission
+21	4.180738000	10.20.2.2	5000	10.20.1.2	56102	·······AP···	850	35	16	65536	This frame is a (suspected) retransmission
+22	5.012791000	10.20.2.2	5000	10.20.1.2	56102	·······AP···	850	35	16	65536	This frame is a (suspected) retransmission
+23	6.676759000	10.20.2.2	5000	10.20.1.2	56102	·······AP···	850	35	16	65536	This frame is a (suspected) retransmission
+24	10.100792000	10.20.2.2	5000	10.20.1.2	56102	·······AP···	850	35	16	65536	This frame is a (suspected) retransmission
+
+## Server log lines for these clients
+[chat] 2026-11-28T23:54:14.548Z join  NormalExit [tcp 10.20.1.2:53328]
+[chat] 2026-11-28T23:54:15.052Z leave NormalExit [tcp 10.20.1.2:53328]
+[chat] 2026-11-28T23:54:17.024Z join  KilledProcess [tcp 10.20.1.2:53340]
+[chat] 2026-11-28T23:54:17.529Z leave KilledProcess [tcp 10.20.1.2:53340]
+[chat] 2026-11-28T23:54:19.483Z join  KilledUnread [tcp 10.20.1.2:53348]
+[chat] 2026-11-28T23:54:21.984Z error KilledUnread [tcp 10.20.1.2:53348]: read ECONNRESET
+[chat] 2026-11-28T23:54:21.985Z leave KilledUnread [tcp 10.20.1.2:53348]
+[chat] 2026-11-28T23:54:24.966Z join  CableCut [tcp 10.20.1.2:56102]
+network cut at 00:54:25.926
+[chat] 2026-11-28T23:54:33.307Z timeout CableCut [tcp 10.20.1.2:56102]: no pong since the last ping, terminating
+[chat] 2026-11-28T23:54:33.308Z leave CableCut [tcp 10.20.1.2:56102]

@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    participant B as Browser (client.js)<br/>ephemeral port
+    participant N as Nginx<br/>EC2 port 80
+    participant S as Node.js app<br/>127.0.0.1:3000
+
+    Note over B,N: 1. TCP connection set-up (three-way handshake)
+    B->>N: SYN
+    N-->>B: SYN-ACK
+    B->>N: ACK
+
+    Note over B,S: 2. WebSocket opening handshake (HTTP Upgrade)
+    B->>N: GET /ws HTTP/1.1<br/>Upgrade: websocket, Connection: Upgrade<br/>Sec-WebSocket-Key
+    N->>S: same request on a second TCP connection<br/>(Upgrade headers passed on)
+    S-->>N: 101 Switching Protocols<br/>Sec-WebSocket-Accept
+    N-->>B: 101 Switching Protocols
+
+    Note over B,S: 3. Data transfer: JSON text frames in both directions, same TCP connection
+    B->>S: {"type":"join","name":"Favour"}
+    S-->>B: {"type":"welcome", users, history}
+    B->>S: {"type":"message","text":"@ada what is TCP?"}
+    S-->>B: message broadcast to every user
+    S-->>B: Ada's reply, broadcast after 600 ms
+
+    loop every 30 seconds
+        S->>B: ping frame
+        B-->>S: pong frame (no pong = connection terminated)
+    end
+
+    Note over B,S: 4. Closing
+    B->>S: close frame (1001 going away)
+    S-->>B: close frame
+    Note over B,N: TCP teardown: FIN / ACK in each direction

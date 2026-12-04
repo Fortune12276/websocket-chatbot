@@ -1,0 +1,1 @@
+{"name":"Favour","local":"10.20.1.2:42356","mode":"rtt","sent":3,"received":3,"inOrder":true,"missing":[],"rttMs":{"min":0.72,"avg":0.8,"p50":0.76,"p95":0.93,"max":0.93}}

@@ -1,0 +1,1 @@
+{"name":"Rtt-ratelimit","local":"10.20.1.2:41816","mode":"rtt","sent":200,"received":200,"inOrder":true,"missing":[],"rttMs":{"min":0.25,"avg":0.4,"p50":0.38,"p95":0.54,"max":0.87}}

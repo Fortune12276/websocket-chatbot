@@ -1,0 +1,1 @@
+{"name":"Lossy","local":"10.20.1.2:57052","mode":"rtt","sent":100,"received":100,"inOrder":true,"missing":[],"rttMs":{"min":0.41,"avg":58.95,"p50":0.66,"p95":490.66,"max":691.27}}
